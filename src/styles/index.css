@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(180deg, #0b1017 0%, #11171f 100%);
+  min-height: 100vh;
+}
+
+/* Scrollbar refinada */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+@layer components {
+  .card {
+    @apply bg-brand-900/60 backdrop-blur border border-white/5 rounded-xl shadow-lg;
+  }
+  .card-header {
+    @apply px-5 py-4 border-b border-white/5 flex items-center justify-between;
+  }
+  .card-body { @apply p-5; }
+
+  .kpi-card {
+    @apply card p-5 flex flex-col gap-2 relative overflow-hidden;
+  }
+  .kpi-label {
+    @apply text-xs uppercase tracking-wider text-brand-300 font-medium;
+  }
+  .kpi-value {
+    @apply text-2xl font-bold text-brand-50 tabular-nums;
+  }
+  .kpi-sub {
+    @apply text-xs text-brand-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+  .badge-green { @apply bg-emerald-500/15 text-emerald-300 border border-emerald-500/30; }
+  .badge-yellow { @apply bg-amber-500/15 text-amber-300 border border-amber-500/30; }
+  .badge-red { @apply bg-rose-500/15 text-rose-300 border border-rose-500/30; }
+  .badge-neutral { @apply bg-brand-700/50 text-brand-100 border border-white/10; }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply bg-accent-500 hover:bg-accent-600 text-brand-950; }
+  .btn-secondary { @apply bg-brand-700/60 hover:bg-brand-700 text-brand-50 border border-white/10; }
+  .btn-danger { @apply bg-rose-600/80 hover:bg-rose-600 text-white; }
+  .btn-ghost { @apply hover:bg-white/5 text-brand-100; }
+
+  .input {
+    @apply w-full bg-brand-950/60 border border-white/10 rounded-lg px-3 py-2 text-sm
+           text-brand-50 placeholder:text-brand-400
+           focus:outline-none focus:ring-2 focus:ring-accent-500/50 focus:border-accent-500/50;
+  }
+  .label {
+    @apply block text-xs uppercase tracking-wider text-brand-300 font-medium mb-1.5;
+  }
+  .table-row {
+    @apply border-t border-white/5 hover:bg-white/[0.02];
+  }
+  .table-cell { @apply px-4 py-3 text-sm; }
+  .table-head {
+    @apply px-4 py-3 text-xs uppercase tracking-wider text-brand-300 text-left font-medium;
+  }
+}
